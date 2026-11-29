@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg aria-labelledby="title" role="img" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+<title>Deep Cuts</title>
+<defs>
+<linearGradient id="a" x2="0" y2="1">
+<stop stop-color="#fff2a6" offset="0"/>
+<stop stop-color="#ffc45b" offset=".48"/>
+<stop stop-color="#f0783c" offset="1"/>
+</linearGradient>
+</defs>
+<g font-family="DejaVu Sans, Arial Black, sans-serif" font-size="83" font-style="italic" font-weight="900" letter-spacing="2" stroke-linejoin="round" text-anchor="middle">
+<text x="300" y="112" fill="#101a36" stroke="#101a36" stroke-width="19" lengthAdjust="spacingAndGlyphs" textLength="530">DEEP CUTS</text>
+<text x="300" y="112" fill="none" stroke="#48d6d0" stroke-width="10" lengthAdjust="spacingAndGlyphs" textLength="530">DEEP CUTS</text>
+<text x="300" y="112" fill="url(#a)" stroke="#fff0b0" stroke-width="2.5" lengthAdjust="spacingAndGlyphs" textLength="530">DEEP CUTS</text>
+</g>
+</svg>
