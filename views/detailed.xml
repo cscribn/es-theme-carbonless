@@ -6,8 +6,12 @@ license: creative commons CC-BY-NC-SA
 originally based on: "Carbon" by Eric Hettervik (Rookervik)
 originally based on: "simple" by nils bonenberger
 -->
-<theme defaultView="Icons">
+<theme>
   <formatVersion>7</formatVersion>
+  <subset name="groupfavorites" displayName="Group Favorites" appliesTo="detailed">
+    <include name="no" displayName="No"/>
+    <include name="yes" displayName="Yes"/>
+  </subset>
   <view name="detailed">
     <!-- Sample per-game customisation path definition
     <gameextras name="gameextras">
@@ -15,6 +19,42 @@ originally based on: "simple" by nils bonenberger
     </gameextras>
       -->
     <textlist name="gamelist">
+      <groupBy ifSubset="groupfavorites:yes">translate({game:favorite}?"FAVORITES":"GAMES")</groupBy>
+      <groupTemplate if="${modern}">
+        <stackpanel pos="0 0" size="1 1" orientation="horizontal">
+          <text>
+            <text>empty({group:name})?translate("Unknown"):{group:name}</text>
+            <fontPath>${themePath}/art/fonts/Cabin-Regular.ttf</fontPath>
+            <fontSize>0.018</fontSize>
+            <color>${groupColor}</color>
+            <forceUppercase>true</forceUppercase>
+          </text>
+          <image>
+            <path>${themePath}/art/white.png</path>
+            <color>00000000</color>
+            <size>0.003 1</size>
+          </image>
+          <image>
+            <path>${themePath}/art/white.png</path>
+            <color>00000000</color>
+            <size>0.006 1</size>
+          </image>
+          <stackpanel pos="0 0" size="1 1" orientation="vertical">
+            <image>
+              <path>${themePath}/art/white.png</path>
+              <color>00000000</color>
+              <size>1 0.50</size>
+              <origin>0 0</origin>
+            </image>
+            <image>
+              <path>${themePath}/art/white.png</path>
+              <color>9096A630</color>
+              <size>1 0.01</size>
+              <origin>0 0</origin>
+            </image>
+          </stackpanel>
+        </stackpanel>
+      </groupTemplate>
       <lines>17</lines>
       <lines ifSubset="optimizesmallscreens:yes">12</lines>
       <primaryColor>C0C0C0</primaryColor>
@@ -41,6 +81,13 @@ originally based on: "simple" by nils bonenberger
       <glowColor>000000A0</glowColor>
       <glowSize ifArch="windows,x86,x86_64,odroidc4,odroidxu4">1</glowSize>
     </textlist>
+    <text name="gridgroup">
+      <color>${groupColor}</color>
+      <fontPath>${themePath}/art/fonts/Cabin-Regular.ttf</fontPath>
+      <fontSize>0.018</fontSize>
+      <verticalAlignment>top</verticalAlignment>
+      <forceUppercase>1</forceUppercase>
+    </text>
     <video name="md_video">
       <pos>0.76 0.408</pos>
       <maxSize>0.46 0.436</maxSize>
@@ -280,9 +327,10 @@ originally based on: "simple" by nils bonenberger
             <animation property="color" to="transparent"/>
           </storyboard>
           <container>
-            <padding>6 0</padding>
+            <padding>8 0</padding>
             <text name="nameId" pos="0 0" size="0.61 1">
               <text>{grid:label}</text>
+              <text ifSubset="groupfavorites:yes">{grid:labelNoFavorite}</text>
               <extraTextColor>606060</extraTextColor>
               <verticalAlignment>center</verticalAlignment>
               <fontPath>./../art/fonts/Cabin-Regular.ttf</fontPath>
@@ -359,23 +407,6 @@ originally based on: "simple" by nils bonenberger
     <text name="md_hidden" ifSubset="gameBar:no" visible="false"/>
     <text name="md_manual" ifSubset="gameBar:no" visible="false"/>
     <container name="gameblock" extra="true" pos="0 0" size="1 1">
-      <!--
-      <stackpanel orientation="vertical">
-        <pos>0.14 0.2</pos>
-        <size>0.25 0.39</size>
-        <import template="modernRoundNoShadow" name="gameInfoBlock" extra="true" size="1 0.12" padding="4">
-          <text text="TOTO" color="white" pos="0.02 0" size="1 1">
-            <fontPath>${themePath}/art/fonts/Cabin-Regular.ttf</fontPath>
-            <fontSize>0.022</fontSize>
-          </text>
-        </import>
-        <import template="modernRoundNoShadow" name="gameInfoBlock" extra="true" size="1 0.12" padding="4">
-          <text text="TATA" color="white" pos="0.02 0" size="1 1">
-            <fontPath>${themePath}/art/fonts/Cabin-Regular.ttf</fontPath>
-            <fontSize>0.022</fontSize>
-          </text>
-        </import>
-      </stackpanel>-->
       <text>
         <text>{game:name}</text>
         <color>FFFFFFFF</color>
@@ -383,6 +414,7 @@ originally based on: "simple" by nils bonenberger
         <fontPath>${themePath}/art/fonts/Cabin-Regular.ttf</fontPath>
         <fontSize>0.032</fontSize>
         <size>0.39 0.132</size>
+        <multiLine>false</multiLine>
       </text>
       <text>
         <text>(empty({game:developer})?"":({game:developer} + " • ")) + toString({game:genre})</text>
@@ -411,13 +443,14 @@ originally based on: "simple" by nils bonenberger
           <borderSize>1</borderSize>
           <borderColor>${modernLine}</borderColor>
         </shader>
-      
       </image>
     </container>
     <video name="md_video">
       <pos>0.735 0.49</pos>
       <pos ifSubset="gameBar:no">0.76 0.49</pos>
       <maxSize>0.39 0.39</maxSize>
+      <roundCorners>-0.02</roundCorners>
+      <!-- Negative value : rounding applies to the 'external' shape -->
       <shader>
         <path>:/shaders/border.glsl</path>
         <cornerRadius>0</cornerRadius>
@@ -428,9 +461,9 @@ originally based on: "simple" by nils bonenberger
       </shader>
     </video>
     <text name="md_description">
-      <pos>0.54 0.692</pos>
-      <size>0.39 0.202</size>
-      <fontSize>0.018</fontSize>
+      <pos>0.54 0.70</pos>
+      <size>0.39 0.184</size>
+      <fontSize>0.020</fontSize>
     </text>
   </view>
 </theme>
